@@ -50,6 +50,8 @@ html{scroll-padding-top:72px}
 .cal .mini{padding:4px 12px 0;--svgbg:#fff;--grid:#edf0f2;color:#18201c}.cal .mini svg{width:100%;height:auto;display:block;max-height:230px}
 .cal .act{display:flex;gap:8px;padding:10px 16px 16px;flex-wrap:wrap}
 .cal.tear{animation:tr .45s ease}@keyframes tr{40%{transform:rotate(-3deg) translateY(-8px);opacity:.35}}
+.off{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 6px}.off[hidden]{display:none}
+#offbtn{min-height:44px;border:0;border-radius:999px;background:#fff;color:var(--g);font-weight:800;padding:0 18px;cursor:pointer}#offbtn:disabled{opacity:.8;cursor:default}#offmsg{color:#d6efe4;font-size:14.5px}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
 .btn.solid{background:var(--g);border-color:var(--g);color:#fff}
 </style>
@@ -58,6 +60,7 @@ html{scroll-padding-top:72px}
   <h1>Sổ tay phân tích kỹ thuật cơ bản</h1>
   <p>Từ cây nến đầu tiên đến quản trị rủi ro – mỗi mục đi theo một khuôn: <b>★ ý chính → vấn đề hay gặp → bản chất → cách xử lý → vì sao đúng → sai lầm</b>, kèm sơ đồ tự vẽ và hình minh hoạ từ tài liệu gốc.</p>
   <p>Tổng hợp và viết lại từ bộ tài liệu “Phân tích kỹ thuật cơ bản cho Béo”: nến Nhật, mô hình giá, xu hướng, chỉ báo, Dow – Elliott – Wyckoff, CANSLIM, vĩ mô.</p>
+  <div class="off" id="offbox" hidden><button id="offbtn" type="button">📥 Tải toàn bộ để xem offline</button><span id="offmsg"></span></div>
   <ul class="stats" id="stats"></ul>
  </div>
  <div class="cal" id="cal" aria-live="polite">
@@ -159,6 +162,15 @@ html{scroll-padding-top:72px}
 .lb .x{top:10px;right:10px;font-size:16px;padding:0 16px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 .note{font-size:13.5px;color:var(--mute);text-align:center;padding:10px 16px 40px}
 </style>
+<style>
+.fl{position:fixed;z-index:40;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}.fl.on{opacity:.94;pointer-events:auto;transform:none}
+.fl button{border:0;border-radius:50%;width:48px;height:48px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:800;box-shadow:0 3px 12px #0005;cursor:pointer;display:grid;place-items:center;line-height:1}
+.fl button:disabled{opacity:.35;cursor:default}
+#toTop{right:14px}#toTop button{width:56px;height:56px;display:flex;flex-direction:column;justify-content:center}#toTop span{font-size:9.5px;font-weight:700;margin-top:2px}
+#rFloat{left:14px}
+</style>
+<div class="fl" id="rFloat" aria-label="Điều hướng khi đọc"><button type="button" id="fToc" aria-label="Mục lục">☰</button><button type="button" id="fPrev" aria-label="Mục trước">‹</button><button type="button" id="fNext" aria-label="Mục sau">›</button></div>
+<div class="fl" id="toTop"><button type="button" aria-label="Về đầu trang">↑<span>Đầu trang</span></button></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Phóng to hình"><img alt=""><div class="sv"></div><button class="x" type="button" aria-label="Đóng">✕ Đóng</button><button class="p" type="button" aria-label="Ảnh trước">‹</button><button class="n" type="button" aria-label="Ảnh sau">›</button><p></p></div>
 <p class="note">Nội dung chỉ để học tập, trao đổi kiến thức; không phải khuyến nghị đầu tư. Tỷ lệ thành công của mô hình là số liệu thống kê tham khảo từ tài liệu gốc.</p>
 
@@ -205,7 +217,8 @@ function body(id){const t=I[id];const i=O.indexOf(id);const pv=O[i-1],nx=O[i+1];
  ${t.src.length?`<p class="src">Nguồn tài liệu gốc: ${t.src.map(s=>`${esc(SRC[s].f)} › ${esc(SRC[s].t)}`).join(" · ")}</p>`:""}
  <div class="foot"><label><input type="checkbox" data-done="${id}" ${done[id]?"checked":""}> Đã học mục này</label><span class="nv">${pv?`<a class="btn" href="#m-${pv}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">‹ Mục ${NO[pv]}</a>`:""}${nx?`<a class="btn solid" href="#m-${nx}" style="display:inline-flex;align-items:center;text-decoration:none">Mục ${NO[nx]} ›</a>`:""}</span></div>`}
 function card(id){return `<article class="card${done[id]?" done":""}" id="m-${id}" data-id="${id}">${head(id)}<div class="cb"></div></article>`}
-function openCard(el,on){const cb=el.querySelector(".cb");if(on&&!cb.dataset.r){cb.innerHTML=body(el.dataset.id);cb.dataset.r=1}el.classList.toggle("open",on);el.querySelector(".ch").setAttribute("aria-expanded",on)}
+let curId=null;
+function openCard(el,on){if(on)curId=el.dataset.id;else if(curId===el.dataset.id)curId=null;setTimeout(flUpd,0);const cb=el.querySelector(".cb");if(on&&!cb.dataset.r){cb.innerHTML=body(el.dataset.id);cb.dataset.r=1}el.classList.toggle("open",on);el.querySelector(".ch").setAttribute("aria-expanded",on)}
 /* views */
 let view="";
 function showGroup(gid){const g=GM[gid];view=gid;const d=g.items.filter(i=>done[i]).length;
@@ -254,9 +267,32 @@ function cal(id,anim){const t=I[id];$("#calN").textContent=NO[id];$("#calT").tex
 const now=new Date();const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);ci=doy%withDg.length;cal(withDg[ci]);
 $("#tearB").addEventListener("click",()=>{ci=(ci+1+Math.floor(Math.random()*(withDg.length-1)))%withDg.length;cal(withDg[ci],true)});
 $("#readB").addEventListener("click",e=>{location.hash="m-"+e.currentTarget.dataset.id});
-route();
+/* floating */
+function flUpd(){const y=scrollY||document.documentElement.scrollTop;$("#toTop").classList.toggle("on",y>600);
+ const el=curId&&document.getElementById("m-"+curId);const vis=el&&el.classList.contains("open")&&el.getBoundingClientRect().bottom>80&&el.getBoundingClientRect().top<innerHeight;
+ $("#rFloat").classList.toggle("on",!!vis);if(vis){const i=O.indexOf(curId);$("#fPrev").disabled=i<=0;$("#fNext").disabled=i>=O.length-1}}
+addEventListener("scroll",flUpd,{passive:true});addEventListener("resize",flUpd);
+$("#toTop button").addEventListener("click",()=>{try{scrollTo({top:0,behavior:"smooth"})}catch(e){scrollTo(0,0)}});
+$("#fPrev").addEventListener("click",()=>{const i=O.indexOf(curId);if(i>0)location.hash="m-"+O[i-1]});
+$("#fNext").addEventListener("click",()=>{const i=O.indexOf(curId);if(i<O.length-1)location.hash="m-"+O[i+1]});
+$("#fToc").addEventListener("click",()=>{if(getComputedStyle($("#tocBtn")).display!=="none"){$("#toc").classList.add("open");$("#shade").classList.add("open")}else $("#toc").scrollIntoView({block:"start",behavior:"smooth"})});
+/* offline */
+(function(){const b=$("#offbtn"),m=$("#offmsg"),box=$("#offbox");
+ if(!("serviceWorker" in navigator)||!window.caches||(location.protocol!=="https:"&&location.hostname!=="localhost"))return;
+ navigator.serviceWorker.register("sw.js").then(()=>{box.hidden=false;chk()}).catch(()=>{});
+ const L=[...new Set(O.flatMap(id=>I[id].img))].map(n=>"img/"+n+".webp");const PG=["./","index.html","draw.js","data.js"];
+ function chk(){caches.open("ptkt-img").then(c=>c.keys()).then(k=>{const have=new Set(k.map(r=>new URL(r.url).pathname.split("/").pop()));const n=L.filter(u=>have.has(u.slice(4))).length;
+  if(n>=L.length){b.textContent="✅ Đã lưu offline";m.textContent=L.length+" hình – mất mạng vẫn xem được"}else if(n>0)m.textContent="Đã lưu "+n+"/"+L.length+" hình"}).catch(()=>{})}
+ b.addEventListener("click",async()=>{b.disabled=true;let ok=0,bad=0;
+  try{const pc=await caches.open("ptkt-page");await Promise.all(PG.map(u=>fetch(u,{cache:"reload"}).then(r=>r.ok&&pc.put(u,r)).catch(()=>{})));
+   const c=await caches.open("ptkt-img");let i=0;
+   const work=async()=>{while(i<L.length){const u=L[i++];try{if(!(await c.match(u))){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}ok++}catch(e){bad++}m.textContent="Đang tải "+(ok+bad)+"/"+L.length+" hình…"}};
+   await Promise.all([work(),work(),work(),work(),work(),work()]);
+  }catch(e){bad++}
+  b.disabled=false;if(!bad){b.textContent="✅ Đã lưu offline";m.textContent=L.length+" hình – mất mạng vẫn xem được"}else{b.textContent="📥 Tải lại phần còn thiếu";m.textContent="Lỗi "+bad+" hình – kiểm tra mạng rồi bấm lại"}});
+})();
+route();flUpd();
 }
 </script>
-<script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}</script>
 </body>
 </html>
