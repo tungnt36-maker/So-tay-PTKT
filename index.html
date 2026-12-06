@@ -149,13 +149,16 @@ html{scroll-padding-top:72px}
 .lb{position:fixed;inset:0;z-index:50;background:#0b0d0c;display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .lb.on{display:block}.lb img{display:block;width:1100px;max-width:none;min-width:100%;height:auto;background:#fff;margin:0 auto;cursor:zoom-out}
 .lb.fit{display:none}.lb.fit.on{display:flex;align-items:center;justify-content:center}.lb.fit img{width:auto;min-width:0;max-width:100%;max-height:100vh;cursor:zoom-in}
+.lb .sv{display:none;width:1100px;min-width:100%;margin:0 auto;background:#fff;color:#1f2937;--svgbg:#fff;--grid:#edf0f2;--ink2:#1f2937;cursor:zoom-out}.lb .sv svg{display:block;width:100%;height:auto}
+.lb.svg img{display:none}.lb.svg .sv{display:block}.lb.svg .p,.lb.svg .n{display:none}.lb.fit .sv{width:100%;min-width:0;cursor:zoom-in}
+.fig,.ph{position:relative;cursor:zoom-in}.fig::after,.ph::after{content:"🔍";position:absolute;top:8px;right:8px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fffd;box-shadow:0 1px 4px #0004;font-size:15px;pointer-events:none}
 .lb p{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);margin:0;max-width:min(92vw,900px);background:#000c;color:#fff;border-radius:12px;padding:7px 14px;font-size:14px;text-align:center;z-index:52}
 .lb p small{display:block;opacity:.75;font-size:12.5px}
 .lb button{position:fixed;z-index:52;min-width:48px;min-height:48px;border-radius:999px;border:0;background:#fffe;color:#111;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px #0006}
 .lb .x{top:10px;right:10px;font-size:16px;padding:0 16px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 .note{font-size:13.5px;color:var(--mute);text-align:center;padding:10px 16px 40px}
 </style>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Phóng to hình"><img alt=""><button class="x" type="button" aria-label="Đóng">✕ Đóng</button><button class="p" type="button" aria-label="Ảnh trước">‹</button><button class="n" type="button" aria-label="Ảnh sau">›</button><p></p></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Phóng to hình"><img alt=""><div class="sv"></div><button class="x" type="button" aria-label="Đóng">✕ Đóng</button><button class="p" type="button" aria-label="Ảnh trước">‹</button><button class="n" type="button" aria-label="Ảnh sau">›</button><p></p></div>
 <p class="note">Nội dung chỉ để học tập, trao đổi kiến thức; không phải khuyến nghị đầu tư. Tỷ lệ thành công của mô hình là số liệu thống kê tham khảo từ tài liệu gốc.</p>
 
 <script src="draw.js"></script>
@@ -188,7 +191,7 @@ function toc(cur){
 /* card */
 function head(id){const t=I[id];return `<button class="ch" type="button" aria-expanded="false"><span class="no">${NO[id]}</span><span class="t">${esc(t.t)}</span><span class="ar" aria-hidden="true">›</span><span class="s">★ ${esc(t.star)}</span></button>`}
 function body(id){const t=I[id];const i=O.indexOf(id);const pv=O[i-1],nx=O[i+1];
- const dg=t.dg.map(k=>{const d=DG[k];return `<figure class="fig">${d.svg||DRAW(d)}<figcaption>Sơ đồ tự vẽ${d.h?" – "+esc(d.h):""}</figcaption></figure>`}).join("");
+ const dg=t.dg.map(k=>{const d=DG[k];return `<figure class="fig" data-dg="${k}">${d.svg||DRAW(d)}<figcaption>Sơ đồ tự vẽ${d.h?" – "+esc(d.h):""}</figcaption></figure>`}).join("");
  const ph=t.img.length?`<div class="sec"><h3>Hình minh hoạ từ tài liệu (bấm để phóng to)</h3><div class="phs">${t.img.map((n,k)=>{const [w,h]=DIM[n];return `<figure class="ph" data-i="${k}"><img src="img/${n}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(CAP[id][n])}"><figcaption>${esc(CAP[id][n])}</figcaption></figure>`}).join("")}</div></div>`:"";
  return `<p class="star">★ ${esc(t.star)}</p>${dg}
  ${t.q?`<div class="sec"><h3>Vấn đề hay gặp</h3><p>${esc(t.q)}</p></div>`:""}
@@ -220,7 +223,8 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
  if(!view||view==="tim")showGroup(G[0].id)}
 /* events */
 $("#list").addEventListener("click",e=>{const b=e.target.closest(".ch");if(b){const c=b.parentElement;openCard(c,!c.classList.contains("open"));return}
- const f=e.target.closest(".ph");if(f){const c=f.closest(".card");lbOpen(c.dataset.id,+f.dataset.i)}});
+ const f=e.target.closest(".ph");if(f){const c=f.closest(".card");lbOpen(c.dataset.id,+f.dataset.i);return}
+ const g=e.target.closest(".fig[data-dg]");if(g)lbSvg(g)});
 $("#list").addEventListener("change",e=>{const id=e.target.dataset.done;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];save();
  e.target.closest(".card").classList.toggle("done",!!done[id]);if(view!=="tim"&&view!=="tra-cuu")toc(view);const g=GM[view];if(g){const d=g.items.filter(i=>done[i]).length;const p=$("#vh .prog i");if(p)p.style.width=100*d/g.items.length+"%"}});
 $("#tocL").addEventListener("click",e=>{const b=e.target.closest(".tg");if(b){location.hash=b.dataset.g==="tra-cuu"?"tra-cuu":"g-"+b.dataset.g;if(b.dataset.g===view&&view!=="tra-cuu")showGroup(view)}if(e.target.closest("a"))closeToc()});
@@ -234,11 +238,13 @@ addEventListener("hashchange",()=>{if($("#q").value){$("#q").value="";$("#qx").h
 let lbS=null;const lb=$("#lb");
 function lbShow(){const [id,k]=lbS;const n=I[id].img[k];const im=lb.querySelector("img");im.src=`img/${n}.webp`;im.alt=CAP[id][n];
  lb.querySelector("p").innerHTML=`${k+1}/${I[id].img.length} · ${esc(CAP[id][n])}<small>${lb.classList.contains("fit")?"Chạm hình để phóng to":"Vuốt để xem hết hình · chạm hình để thu vừa màn hình"}</small>`;lb.scrollTo(0,0)}
-function lbOpen(id,k){lbS=[id,k];lb.classList.remove("fit");lb.classList.add("on");document.body.style.overflow="hidden";lbShow();lb.querySelector(".x").focus({preventScroll:true})}
+function lbSvg(g){lbS=null;lb.classList.remove("fit");lb.classList.add("on","svg");document.body.style.overflow="hidden";const d=DG[g.dataset.dg];lb.querySelector(".sv").innerHTML=d.svg||DRAW(d);
+ const cap=g.querySelector("figcaption").textContent;const sh=()=>lb.querySelector("p").innerHTML=`${esc(cap)}<small>${lb.classList.contains("fit")?"Chạm hình để phóng to":"Vuốt để xem hết hình · chạm hình để thu vừa màn hình"}</small>`;sh();lb._sh=sh;lb.scrollTo(0,0);lb.querySelector(".x").focus({preventScroll:true})}
+function lbOpen(id,k){lbS=[id,k];lb.classList.remove("fit","svg");lb.classList.add("on");document.body.style.overflow="hidden";lbShow();lb.querySelector(".x").focus({preventScroll:true})}
 const lbClose=()=>{lb.classList.remove("on");document.body.style.overflow=""};
 const lbMove=d=>{const L=I[lbS[0]].img.length;lbS[1]=(lbS[1]+d+L)%L;lbShow()};
-lb.addEventListener("click",e=>{if(e.target.closest(".p"))lbMove(-1);else if(e.target.closest(".n"))lbMove(1);else if(e.target.closest(".x"))lbClose();else if(e.target.tagName==="IMG"){lb.classList.toggle("fit");lbShow()}else if(e.target===lb)lbClose()});
-addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbMove(-1);if(e.key==="ArrowRight")lbMove(1)});
+lb.addEventListener("click",e=>{if(e.target.closest(".p"))lbMove(-1);else if(e.target.closest(".n"))lbMove(1);else if(e.target.closest(".x"))lbClose();else if(e.target.tagName==="IMG"){lb.classList.toggle("fit");lbShow()}else if(e.target.closest(".sv")){lb.classList.toggle("fit");lb._sh()}else if(e.target===lb)lbClose()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lbClose();if(lbS&&e.key==="ArrowLeft")lbMove(-1);if(lbS&&e.key==="ArrowRight")lbMove(1)});
 /* calendar */
 const withDg=O.filter(id=>I[id].dg.length);let ci;
 function cal(id,anim){const t=I[id];$("#calN").textContent=NO[id];$("#calT").textContent=t.t;$("#calS").textContent="★ "+t.star;$("#calG").textContent=stepLab(GM[t.g].name);
