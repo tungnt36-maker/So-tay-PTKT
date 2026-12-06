@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay phân tích kỹ thuật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thân thiện, gọn – cuốn sổ tay đầu giường cho người mới học PTKT
+   IDEA: tờ lịch xé "Mẹo hôm nay" kẹp trên cuốn sổ ghi chép của trader
+   PICTURE: tờ lịch lớn ở đầu trang, mỗi tờ là một mục kèm sơ đồ nến vẽ sống
+   COLOUR and TYPE: xanh nến tăng #0b6e4f, đỏ nến giảm #d9342b, vàng thóc #e0a100, giấy trắng; Be Vietnam Pro
+   LAYOUT: dải đầu xanh (tiêu đề + tờ lịch), bản đồ 9 bước, mục lục dính bên trái, thẻ mục mở rộng bên phải */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#121513);--card:light-dark(#fff,#1c201e);--ink:light-dark(#18201c,#eef2ef);--ink2:light-dark(#1f2937,#e5e7eb);--mute:light-dark(#5f6b66,#a8b3ae);--g:#0b6e4f;--g2:light-dark(#e6f2ec,#17302a);--r:#d9342b;--y:#e0a100;--y2:light-dark(#fff6dc,#2f2814);--line:light-dark(#e3e0d8,#2f3532);--svgbg:light-dark(#fff,#1c201e);--grid:light-dark(#edf0f2,#2a302d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.band{max-width:1240px;margin:auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--g);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,40px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.top h1{font-size:clamp(32px,5.4vw,50px);font-weight:800;margin-bottom:12px}
+.top p{margin:0 0 14px;color:#d6efe4;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:0;list-style:none}
+.stats b{display:block;font-size:26px;line-height:1;color:#fff}.stats li{color:#bfe3d3;font-size:14px}
+.cal{background:#fff;color:#18201c;border-radius:8px;box-shadow:0 12px 0 -5px #ffffff40,0 24px 40px #0005;overflow:hidden}
+.cal .rings{height:20px;background:#163a2d;display:flex;justify-content:space-around;align-items:center}.cal .rings i{width:10px;height:10px;border-radius:50%;background:#c9d3ce}
+.cal .hd{background:var(--y);font-weight:800;padding:7px 16px;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.cal .bd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:14px 18px 4px;align-items:center}
+.cal .num{font-size:clamp(56px,9vw,84px);font-weight:800;color:var(--r);line-height:1}
+.cal .tt{font-weight:800;font-size:19px;line-height:1.25}.cal .st{grid-column:1/-1;color:#47524d;font-size:15px;margin-top:4px}
+.cal .mini{padding:4px 12px 0;--svgbg:#fff;--grid:#edf0f2;color:#18201c}.cal .mini svg{width:100%;height:auto;display:block;max-height:230px}
+.cal .act{display:flex;gap:8px;padding:10px 16px 16px;flex-wrap:wrap}
+.cal.tear{animation:tr .45s ease}@keyframes tr{40%{transform:rotate(-3deg) translateY(-8px);opacity:.35}}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
+.btn.solid{background:var(--g);border-color:var(--g);color:#fff}
+</style>
+<header class="top"><div class="band hero">
+ <div>
+  <h1>Sổ tay phân tích kỹ thuật cơ bản</h1>
+  <p>Từ cây nến đầu tiên đến quản trị rủi ro – mỗi mục đi theo một khuôn: <b>★ ý chính → vấn đề hay gặp → bản chất → cách xử lý → vì sao đúng → sai lầm</b>, kèm sơ đồ tự vẽ và hình minh hoạ từ tài liệu gốc.</p>
+  <p>Tổng hợp và viết lại từ bộ tài liệu “Phân tích kỹ thuật cơ bản cho Béo”: nến Nhật, mô hình giá, xu hướng, chỉ báo, Dow – Elliott – Wyckoff, CANSLIM, vĩ mô.</p>
+  <ul class="stats" id="stats"></ul>
+ </div>
+ <div class="cal" id="cal" aria-live="polite">
+  <div class="rings"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hd"><span>Mẹo hôm nay</span><span id="calG"></span></div>
+  <div class="bd"><div class="num" id="calN"></div><div class="tt" id="calT"></div><div class="st" id="calS"></div></div>
+  <div class="mini" id="calD"></div>
+  <div class="act"><button class="btn" id="tearB" type="button">Xé tờ khác</button><button class="btn solid" id="readB" type="button">Đọc mục này</button></div>
+ </div>
+</div></header>
+
+<style>
+.mapb{background:var(--card);border-bottom:1px solid var(--line)}
+.map{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);max-width:1240px;margin:auto;scroll-snap-type:x proximity}
+.map a{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg);font-size:13px;line-height:1.3}
+.map a b{font-size:14px}.map a span{color:var(--mute)}
+.map a.on{border-color:var(--g);background:var(--g2)}
+.map a.st{border-color:var(--y);background:var(--y2)}
+</style>
+<nav class="mapb" aria-label="Bản đồ các bước"><div class="map" id="map"></div></nav>
+
+<style>
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.toc h2{font-size:15px;padding:8px 8px 4px}
+.tg{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.3}
+.tg:hover{background:var(--g2)}.tg.on{background:var(--g);color:#fff}
+.tg small{font-weight:600;opacity:.75;white-space:nowrap}
+.tl{list-style:none;margin:2px 0 8px;padding:0 0 0 10px;border-left:2px solid var(--g2);margin-left:12px}
+.tl a{display:block;padding:4px 8px;font-size:13.5px;color:var(--ink);text-decoration:none;border-radius:6px;line-height:1.35}.tl a:hover{background:var(--g2)}
+.tl a.done::after{content:" ✓";color:var(--g);font-weight:800}
+.tocbtn,.shade,.tochd{display:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}
+ .tocbtn{display:flex;align-items:center;gap:8px;position:sticky;top:8px;z-index:5;width:100%;min-height:48px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:700;padding:0 16px;margin-bottom:12px;cursor:pointer}
+ .toc{position:fixed;z-index:30;inset:0 auto 0 0;width:min(88vw,340px);max-height:none;border-radius:0 14px 14px 0;transform:translateX(-105%);transition:transform .25s}
+ .toc.open{transform:none}.tochd{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px 8px}
+ .tochd button{min-width:44px;min-height:44px;border:0;background:transparent;font-size:20px;cursor:pointer}
+ .shade.open{display:block;position:fixed;inset:0;background:#0007;z-index:25}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.srch{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 6px 0 16px}
+.srch input{flex:1;border:0;background:transparent;min-height:46px;font-size:16px;outline:none}
+.srch button{border:0;background:transparent;min-width:40px;min-height:40px;cursor:pointer;font-size:18px;color:var(--mute)}
+.vh h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:4px}.vh p{margin:0 0 16px;color:var(--mute)}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:-6px 0 18px;max-width:420px}.prog i{display:block;height:100%;background:var(--g)}
+</style>
+<main class="band layout" id="top2">
+ <button class="tocbtn" id="tocBtn" type="button" aria-controls="toc">☰ Mục lục · <span id="tocCur"></span></button>
+ <div class="shade" id="shade"></div>
+ <aside class="toc" id="toc" aria-label="Mục lục">
+  <div class="tochd"><b>Mục lục</b><button type="button" id="tocX" aria-label="Đóng mục lục">✕</button></div>
+  <div id="tocL"></div>
+ </aside>
+ <section>
+  <div class="tools">
+   <label class="srch"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Tìm: nến búa, RSI, cắt lỗ, 2 đáy…" aria-label="Tìm trong sổ tay" autocomplete="off"><button type="button" id="qx" aria-label="Xoá tìm kiếm" hidden>✕</button></label>
+   <button class="btn" type="button" id="allB">Mở tất cả</button>
+  </div>
+  <div class="vh" id="vh"></div>
+  <div id="list"></div>
+ </section>
+</main>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.card>button.ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;width:100%;text-align:left;background:transparent;border:0;padding:14px 16px;cursor:pointer;align-items:start}
+.ch .no{grid-column:1;grid-row:1/3;min-width:44px;height:44px;border-radius:10px;background:var(--g2);color:var(--g);font-weight:800;display:grid;place-items:center;font-size:15px}
+:root[data-theme=dark] .ch .no{color:#7fd6b0}
+.ch .t{grid-column:2;grid-row:1;font-weight:800;font-size:17.5px;line-height:1.3}.ch .s{grid-column:2;grid-row:2;color:var(--mute);font-size:14.5px;line-height:1.45}.card.open .ch .s{display:none}
+.ch .ar{grid-column:3;grid-row:1/3;align-self:center;font-size:20px;color:var(--mute);transition:transform .2s}
+.card.open .ch .ar{transform:rotate(90deg)}.card.done .ch .no{background:var(--g);color:#fff}
+.cb{padding:0 18px 18px;display:none}.card.open .cb{display:block}
+.star{background:var(--y2);border-left:4px solid var(--y);border-radius:6px;padding:10px 14px;font-weight:600;margin:0 0 14px}
+.sec{margin:14px 0}.sec h3{font-size:13.5px;color:var(--g);letter-spacing:.01em;margin-bottom:4px;font-weight:800}
+:root[data-theme=dark] .sec h3{color:#7fd6b0}
+.sec p{margin:0}.sec ol,.sec ul{margin:4px 0 0;padding-left:22px}.sec li{margin:3px 0}
+.sec.bad h3{color:var(--r)}.sec.bad li::marker{color:var(--r)}
+.fig{margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--svgbg);color:var(--ink2)}
+.fig svg{display:block;width:100%;height:auto}.fig figcaption,.ph figcaption{font-size:13.5px;color:var(--mute);padding:6px 10px;border-top:1px solid var(--line);background:var(--card)}
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:600px){.phs{grid-template-columns:minmax(0,1fr)}}
+.ph{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;display:flex;flex-direction:column}
+.ph img{display:block;width:100%;height:auto;background:#fff}.ph figcaption{margin-top:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips a{font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--g2);color:var(--ink);text-decoration:none}
+.src{font-size:13.5px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}
+.foot label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;min-height:44px}.foot input{width:20px;height:20px;accent-color:var(--g)}
+.foot .nv{display:flex;gap:8px}
+.sit{list-style:none;padding:0;margin:0}.sit li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.sit a{font-weight:700;color:var(--g);text-decoration:none}:root[data-theme=dark] .sit a{color:#7fd6b0}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--card);border-radius:12px;border:1px dashed var(--line)}
+.lb{position:fixed;inset:0;z-index:50;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:calc(100vh - 120px);background:#fff;border-radius:6px}
+.lb p{color:#eee;margin:10px 0 0;max-width:900px;text-align:center;font-size:15px}
+.lb button{position:absolute;min-width:48px;min-height:48px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:24px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
+.note{font-size:13.5px;color:var(--mute);text-align:center;padding:10px 16px 40px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><button class="x" type="button" aria-label="Đóng">✕</button><button class="p" type="button" aria-label="Ảnh trước">‹</button><img alt=""><p></p><button class="n" type="button" aria-label="Ảnh sau">›</button></div>
+<p class="note">Nội dung chỉ để học tập, trao đổi kiến thức; không phải khuyến nghị đầu tư. Tỷ lệ thành công của mô hình là số liệu thống kê tham khảo từ tài liệu gốc.</p>
+
+<script src="draw.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const {groups:G,items:I,order:O,caps:CAP,dims:DIM,src:SRC}=window.S;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NO={};O.forEach((id,i)=>NO[id]=i+1);
+const GM={};G.forEach(g=>GM[g.id]=g);
+let done={};try{done=JSON.parse(localStorage.getItem("ptkt-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("ptkt-done",JSON.stringify(done))}catch(e){}};
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+const IDX=O.map(id=>{const t=I[id];return [id,fold([t.t,t.star,t.q,t.b,t.w,...t.x,...t.m].join(" "))]});
+const short=n=>n.replace(/^Bước \d+ · /,"").replace(/^★ /,"");
+const stepLab=n=>(n.match(/^(Bước \d+)/)||[,"★"])[1];
+/* stats + map */
+const nImg=O.reduce((a,id)=>a+I[id].img.length,0),nDg=O.reduce((a,id)=>a+I[id].dg.length,0);
+$("#stats").innerHTML=[[O.length,"mục"],[G.length,"chủ đề"],[nDg,"sơ đồ tự vẽ"],[nImg,"hình từ tài liệu"]].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join("");
+$("#map").innerHTML=G.map(g=>`<a href="#g-${g.id}" data-g="${g.id}" class="${g.id==="batdau"?"st":""}"><b>${esc(stepLab(g.name))}</b><span>${esc(short(g.name))}</span></a>`).join("")+`<a href="#tra-cuu" data-g="tra-cuu" class="st"><b>🔎 Tra cứu</b><span>gặp tình huống nào → mục nào</span></a>`;
+/* toc */
+function toc(cur){
+ $("#tocL").innerHTML=`<h2>Theo bước</h2>`+G.map(g=>{const d=g.items.filter(i=>done[i]).length;const on=g.id===cur;
+  return `<button class="tg${on?" on":""}" type="button" data-g="${g.id}"><span>${esc(g.name)}</span><small>${d}/${g.items.length}</small></button>`+(on?`<ul class="tl">${g.items.map(i=>`<li><a href="#m-${i}" class="${done[i]?"done":""}">${NO[i]}. ${esc(I[i].t)}</a></li>`).join("")}</ul>`:"")}).join("")+
+  `<button class="tg${cur==="tra-cuu"?" on":""}" type="button" data-g="tra-cuu"><span>🔎 Tra cứu theo tình huống</span><small>${O.length}</small></button>`;
+ document.querySelectorAll("#map a").forEach(a=>a.classList.toggle("on",a.dataset.g===cur));
+ $("#tocCur").textContent=cur==="tra-cuu"?"Tra cứu":cur==="tim"?"Kết quả tìm":short(GM[cur].name);
+}
+/* card */
+function head(id){const t=I[id];return `<button class="ch" type="button" aria-expanded="false"><span class="no">${NO[id]}</span><span class="t">${esc(t.t)}</span><span class="ar" aria-hidden="true">›</span><span class="s">★ ${esc(t.star)}</span></button>`}
+function body(id){const t=I[id];const i=O.indexOf(id);const pv=O[i-1],nx=O[i+1];
+ const dg=t.dg.map(k=>{const d=DG[k];return `<figure class="fig">${d.svg||DRAW(d)}<figcaption>Sơ đồ tự vẽ${d.h?" – "+esc(d.h):""}</figcaption></figure>`}).join("");
+ const ph=t.img.length?`<div class="sec"><h3>Hình minh hoạ từ tài liệu (bấm để phóng to)</h3><div class="phs">${t.img.map((n,k)=>{const [w,h]=DIM[n];return `<figure class="ph" data-i="${k}"><img src="img/${n}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(CAP[id][n])}"><figcaption>${esc(CAP[id][n])}</figcaption></figure>`}).join("")}</div></div>`:"";
+ return `<p class="star">★ ${esc(t.star)}</p>${dg}
+ ${t.q?`<div class="sec"><h3>Vấn đề hay gặp</h3><p>${esc(t.q)}</p></div>`:""}
+ ${t.b?`<div class="sec"><h3>Bản chất</h3><p>${esc(t.b)}</p></div>`:""}
+ ${t.x.length?`<div class="sec"><h3>Cách xử lý</h3><ul>${t.x.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+ ${t.w?`<div class="sec"><h3>Vì sao đúng</h3><p>${esc(t.w)}</p></div>`:""}
+ ${t.m.length?`<div class="sec bad"><h3>Sai lầm hay gặp</h3><ul>${t.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+ ${ph}
+ ${t.rel.length?`<div class="sec"><h3>Đọc tiếp</h3><div class="chips">${t.rel.map(r=>`<a href="#m-${r}">${NO[r]}. ${esc(I[r].t)}</a>`).join("")}</div></div>`:""}
+ ${t.src.length?`<p class="src">Nguồn tài liệu gốc: ${t.src.map(s=>`${esc(SRC[s].f)} › ${esc(SRC[s].t)}`).join(" · ")}</p>`:""}
+ <div class="foot"><label><input type="checkbox" data-done="${id}" ${done[id]?"checked":""}> Đã học mục này</label><span class="nv">${pv?`<a class="btn" href="#m-${pv}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">‹ Mục ${NO[pv]}</a>`:""}${nx?`<a class="btn solid" href="#m-${nx}" style="display:inline-flex;align-items:center;text-decoration:none">Mục ${NO[nx]} ›</a>`:""}</span></div>`}
+function card(id){return `<article class="card${done[id]?" done":""}" id="m-${id}" data-id="${id}">${head(id)}<div class="cb"></div></article>`}
+function openCard(el,on){const cb=el.querySelector(".cb");if(on&&!cb.dataset.r){cb.innerHTML=body(el.dataset.id);cb.dataset.r=1}el.classList.toggle("open",on);el.querySelector(".ch").setAttribute("aria-expanded",on)}
+/* views */
+let view="";
+function showGroup(gid){const g=GM[gid];view=gid;const d=g.items.filter(i=>done[i]).length;
+ $("#vh").innerHTML=`<h2>${esc(g.name)}</h2><p>${esc(g.desc)} · ${g.items.length} mục</p><div class="prog" title="Đã học ${d}/${g.items.length}"><i style="width:${100*d/g.items.length}%"></i></div>`;
+ $("#list").innerHTML=g.items.map(card).join("");toc(gid)}
+function showLookup(){view="tra-cuu";$("#vh").innerHTML=`<h2>Tra cứu nhanh theo tình huống</h2><p>Gặp tình huống nào → mở mục nào. ${O.length} tình huống.</p>`;
+ $("#list").innerHTML=`<ul class="sit">${O.map(id=>`<li>${esc(I[id].q)}<br><a href="#m-${id}">→ Mục ${NO[id]}: ${esc(I[id].t)}</a></li>`).join("")}</ul>`;toc("tra-cuu")}
+function showSearch(q){const f=fold(q).trim();if(!f){route();return}view="tim";const ws=f.split(/\s+/);
+ const r=IDX.filter(([,s])=>ws.every(w=>s.includes(w))).map(([id])=>id);
+ $("#vh").innerHTML=`<h2>Kết quả cho “${esc(q)}”</h2><p>${r.length} mục khớp</p>`;
+ $("#list").innerHTML=r.length?r.map(card).join(""):`<div class="empty">Không tìm thấy. Thử từ khoá ngắn hơn, ví dụ “nến”, “RSI”, “đáy”.</div>`;toc("tim")}
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+ if(h==="tra-cuu")return showLookup();
+ if(h.startsWith("g-")&&GM[h.slice(2)]){showGroup(h.slice(2));$("#top2").scrollIntoView();return}
+ if(h.startsWith("m-")&&I[h.slice(2)]){const id=h.slice(2);if(view!==I[id].g||!document.getElementById(h))showGroup(I[id].g);const el=document.getElementById(h);openCard(el,true);requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));toc(I[id].g);return}
+ if(!view||view==="tim")showGroup(G[0].id)}
+/* events */
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".ch");if(b){const c=b.parentElement;openCard(c,!c.classList.contains("open"));return}
+ const f=e.target.closest(".ph");if(f){const c=f.closest(".card");lbOpen(c.dataset.id,+f.dataset.i)}});
+$("#list").addEventListener("change",e=>{const id=e.target.dataset.done;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];save();
+ e.target.closest(".card").classList.toggle("done",!!done[id]);if(view!=="tim"&&view!=="tra-cuu")toc(view);const g=GM[view];if(g){const d=g.items.filter(i=>done[i]).length;const p=$("#vh .prog i");if(p)p.style.width=100*d/g.items.length+"%"}});
+$("#tocL").addEventListener("click",e=>{const b=e.target.closest(".tg");if(b){location.hash=b.dataset.g==="tra-cuu"?"tra-cuu":"g-"+b.dataset.g;if(b.dataset.g===view&&view!=="tra-cuu")showGroup(view)}if(e.target.closest("a"))closeToc()});
+let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);$("#qx").hidden=!e.target.value;qt=setTimeout(()=>e.target.value.trim()?showSearch(e.target.value):(history.replaceState(null,"",location.pathname+location.search),view="",route()),180)});
+$("#qx").addEventListener("click",()=>{$("#q").value="";$("#qx").hidden=true;view="";route();$("#q").focus()});
+$("#allB").addEventListener("click",e=>{const cs=[...document.querySelectorAll("#list .card")];const on=!cs.every(c=>c.classList.contains("open"));cs.forEach(c=>openCard(c,on));e.target.textContent=on?"Thu gọn tất cả":"Mở tất cả"});
+const closeToc=()=>{$("#toc").classList.remove("open");$("#shade").classList.remove("open")};
+$("#tocBtn").addEventListener("click",()=>{$("#toc").classList.add("open");$("#shade").classList.add("open")});$("#tocX").addEventListener("click",closeToc);$("#shade").addEventListener("click",closeToc);
+addEventListener("hashchange",()=>{if($("#q").value){$("#q").value="";$("#qx").hidden=true}route();closeToc()});
+/* lightbox */
+let lbS=null;const lb=$("#lb");
+function lbShow(){const [id,k]=lbS;const n=I[id].img[k];lb.querySelector("img").src=`img/${n}.webp`;lb.querySelector("img").alt=CAP[id][n];lb.querySelector("p").textContent=`${k+1}/${I[id].img.length} · ${CAP[id][n]}`}
+function lbOpen(id,k){lbS=[id,k];lbShow();lb.classList.add("on");lb.querySelector(".x").focus()}
+const lbMove=d=>{const L=I[lbS[0]].img.length;lbS[1]=(lbS[1]+d+L)%L;lbShow()};
+lb.addEventListener("click",e=>{if(e.target.closest(".p"))lbMove(-1);else if(e.target.closest(".n"))lbMove(1);else if(e.target.closest(".x")||e.target===lb)lb.classList.remove("on")});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")lbMove(-1);if(e.key==="ArrowRight")lbMove(1)});
+/* calendar */
+const withDg=O.filter(id=>I[id].dg.length);let ci;
+function cal(id,anim){const t=I[id];$("#calN").textContent=NO[id];$("#calT").textContent=t.t;$("#calS").textContent="★ "+t.star;$("#calG").textContent=stepLab(GM[t.g].name);
+ const d=DG[t.dg[0]];$("#calD").innerHTML=d.svg||DRAW(Object.assign({},d,{sub:(d.sub||[]).slice(0,1)}));$("#readB").dataset.id=id;
+ if(anim){const c=$("#cal");c.classList.remove("tear");void c.offsetWidth;c.classList.add("tear")}}
+const now=new Date();const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);ci=doy%withDg.length;cal(withDg[ci]);
+$("#tearB").addEventListener("click",()=>{ci=(ci+1+Math.floor(Math.random()*(withDg.length-1)))%withDg.length;cal(withDg[ci],true)});
+$("#readB").addEventListener("click",e=>{location.hash="m-"+e.currentTarget.dataset.id});
+route();
+}
+</script>
+</body>
+</html>
