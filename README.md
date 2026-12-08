@@ -18,6 +18,9 @@ Mỗi mục có: ★ ý chính, vấn đề hay gặp, bản chất, cách xử 
 | Bước 8 | Lãi suất, lạm phát, FED, tỷ giá, chính sách tiền tệ |
 | Thực hành | Mua cổ phiếu, cổ tức, ESOP, phát hành thêm |
 
+## Giáo án 10 buổi
+Mục **📘 Giáo án** ở cuối sổ tay: 10 buổi học, 53 vấn đề. Mỗi vấn đề có 4 phần: nêu vấn đề → bản chất → cách giải quyết → bài học, kèm hình minh hoạ lớn. Bản in: [`Giao-an-PTKT.pdf`](Giao-an-PTKT.pdf) (137 trang).
+
 ## Cách dùng
 Xem online (sau khi bật GitHub Pages): https://tungnt36-maker.github.io/So-tay-PTKT/ — hoặc mở `index.html` bằng trình duyệt (giữ `img/` và các file `.js` cạnh nó).
 
