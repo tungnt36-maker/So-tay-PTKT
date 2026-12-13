@@ -59,7 +59,7 @@ html{scroll-padding-top:72px}
  <div>
   <h1>Sổ tay phân tích kỹ thuật cơ bản</h1>
   <p>Từ cây nến đầu tiên đến quản trị rủi ro – mỗi mục đi theo một khuôn: <b>★ ý chính → vấn đề hay gặp → bản chất → cách xử lý → vì sao đúng → sai lầm</b>, kèm sơ đồ tự vẽ và hình minh hoạ từ tài liệu gốc.</p>
-  <p>Tổng hợp và viết lại từ bộ tài liệu “Phân tích kỹ thuật cơ bản cho Béo”: nến Nhật, mô hình giá, xu hướng, chỉ báo, Dow – Elliott – Wyckoff, CANSLIM, vĩ mô.</p>
+  <p>Tổng hợp và viết lại từ bộ tài liệu “Phân tích kỹ thuật cơ bản cho Béo”: nến Nhật, mô hình giá, xu hướng, chỉ báo, Dow – Elliott – Wyckoff, CANSLIM, vĩ mô. Kèm <a href="#elliott" style="color:#fff;font-weight:800">🌊 Giáo trình sóng Elliott</a> 60 bài có mục lục riêng.</p>
   <div class="off" id="offbox" hidden><button id="offbtn" type="button">📥 Tải toàn bộ để xem offline</button><span id="offmsg"></span></div>
   <ul class="stats" id="stats"></ul>
  </div>
@@ -189,6 +189,38 @@ html{scroll-padding-top:72px}
 .gacc ul.err{list-style:none;padding:0;margin:0}.gacc ul.err li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 14px;border-bottom:1px solid var(--line);padding:8px 0}.gacc ul.err span:first-child{color:var(--r);font-weight:600}.gacc ul.err span:last-child{color:light-dark(#14532d,#86efac);font-weight:600}
 .gacc details{margin:4px 0 8px}.gacc details summary{color:var(--g);font-weight:700;cursor:pointer}
 .note{font-size:13.5px;color:var(--mute);text-align:center;padding:10px 16px 40px}
+/* ===== Giáo trình sóng Elliott ===== */
+.ewhero{background:linear-gradient(135deg,#0b3d5c,#0b6e4f);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.ewhero h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 6px;color:#fff}.ewhero p{margin:0 0 10px;color:#d6efe4;max-width:70ch}
+.ewhero .stats li{color:#bfe3d3}.ewhero .prog{background:#ffffff33;margin:12px 0 10px}.ewhero .prog i{background:#ffd54a}
+.ewhero .btn{color:#fff;display:inline-flex;align-items:center;text-decoration:none}.ewhero .btn.solid{background:#ffd54a;border-color:#ffd54a;color:#0b3d5c}
+.ewact{display:flex;gap:8px;flex-wrap:wrap}
+.ewfig{margin:0 0 16px}
+.ewpart{margin:0 0 22px}
+.ewph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;border-bottom:3px solid var(--g);padding-bottom:8px;margin-bottom:10px}
+.ewph>span{grid-row:1/3;font-weight:800;font-size:13px;letter-spacing:.08em;background:var(--g);color:#fff;border-radius:8px;padding:8px 10px;text-align:center;line-height:1.1}.ewph>span b{display:block;font-size:22px}
+.ewph h3{font-size:20px;margin:0}.ewph p{margin:0;color:var(--mute);font-size:14.5px}
+.ewc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;scroll-margin-top:80px}
+.ewc h4{font-size:16.5px;margin:0 0 2px}.ewc h4 small{color:var(--g);font-weight:800;margin-right:6px}:root[data-theme=dark] .ewc h4 small{color:#7fd6b0}
+.ewc>p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.ewls{list-style:none;margin:0;padding:0}.ewls li{border-top:1px dashed var(--line)}
+.ewls a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 4px;text-decoration:none;color:var(--ink);border-radius:8px}
+.ewls a:hover{background:var(--g2)}.ewls b{color:var(--g);font-size:15px}:root[data-theme=dark] .ewls b{color:#7fd6b0}
+.ewls strong{display:block;font-size:15.5px;line-height:1.3}.ewls small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.ewls i{font-style:normal;font-size:12.5px;color:var(--mute);white-space:nowrap}.ewls a.done b::after{content:" ✓"}
+@media(max-width:600px){.ewls a{grid-template-columns:42px minmax(0,1fr)}.ewls i{display:none}}
+.ewbc{font-size:13.5px;color:var(--mute);margin:0 0 6px}.ewbc a{color:var(--g);font-weight:700;text-decoration:none}:root[data-theme=dark] .ewbc a{color:#7fd6b0}
+.ewno{display:inline-block;background:var(--g);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;padding:3px 10px;border-radius:6px;margin-bottom:6px}
+.ewtw{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ewt{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}.ewt caption{caption-side:top;text-align:left;font-weight:800;color:var(--g);padding:8px 12px 4px;font-size:14px}
+:root[data-theme=dark] .ewt caption{color:#7fd6b0}
+.ewt th{background:var(--g2);text-align:left;padding:7px 10px;font-size:13.5px;border-bottom:1px solid var(--line)}.ewt td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.ewt tr:last-child td{border-bottom:0}.ewt td:first-child{font-weight:700}
+.ewk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 12px}.ewk h3{font-size:13.5px;color:var(--g);font-weight:800;margin:2px 0 4px}:root[data-theme=dark] .ewk h3{color:#7fd6b0}
+.ewk ul{margin:4px 0 2px;padding-left:20px}.ewk li{margin:5px 0}
+.ewsr{margin:0 0 16px}.ewsr h3{font-size:16px;margin:0 0 8px}
+.tg.ewt2{font-size:13.5px;font-weight:600;padding:7px 10px 7px 16px}
+.tocp{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--mute);padding:8px 10px 2px 16px;text-transform:uppercase}
 </style>
 <style>
 .fl{position:fixed;z-index:40;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}.fl.on{opacity:.94;pointer-events:auto;transform:none}
@@ -205,6 +237,9 @@ html{scroll-padding-top:72px}
 <script src="draw.js"></script>
 <script src="data.js"></script>
 <script src="ga.js"></script>
+<script src="ewdraw.js"></script>
+<script src="ewdg.js"></script>
+<script src="ew.js"></script>
 <script>
 {
 const {groups:G,items:I,order:O,caps:CAP,dims:DIM,src:SRC}=window.S;
@@ -220,23 +255,24 @@ const short=n=>n.replace(/^Bước \d+ · /,"").replace(/^★ /,"");
 const stepLab=n=>(n.match(/^(Bước \d+)/)||[,"★"])[1];
 /* stats + map */
 const nImg=O.reduce((a,id)=>a+I[id].img.length,0),nDg=O.reduce((a,id)=>a+I[id].dg.length,0);
-$("#stats").innerHTML=[[O.length,"mục"],[G.length,"chủ đề"],[nDg,"sơ đồ tự vẽ"],[nImg,"hình từ tài liệu"]].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join("");
-$("#map").innerHTML=G.map(g=>`<a href="#g-${g.id}" data-g="${g.id}" class="${g.id==="batdau"?"st":""}"><b>${esc(stepLab(g.name))}</b><span>${esc(short(g.name))}</span></a>`).join("")+`<a href="#tra-cuu" data-g="tra-cuu" class="st"><b>🔎 Tra cứu</b><span>gặp tình huống nào → mục nào</span></a><a href="#giao-an" data-g="giao-an" class="st"><b>📘 Giáo án</b><span>10 buổi · ${GA.reduce((a,l)=>a+l.blocks.length,0)} vấn đề</span></a>`;
+$("#stats").innerHTML=[[O.length,"mục"],[G.length,"chủ đề"],[nDg,"sơ đồ tự vẽ"],[nImg,"hình từ tài liệu"],[(window.EWL||[]).length,"bài giáo trình Elliott"]].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join("");
+$("#map").innerHTML=G.map(g=>`<a href="#g-${g.id}" data-g="${g.id}" class="${g.id==="batdau"?"st":""}"><b>${esc(stepLab(g.name))}</b><span>${esc(short(g.name))}</span></a>`).join("")+`<a href="#tra-cuu" data-g="tra-cuu" class="st"><b>🔎 Tra cứu</b><span>gặp tình huống nào → mục nào</span></a><a href="#giao-an" data-g="giao-an" class="st"><b>📘 Giáo án</b><span>10 buổi · ${GA.reduce((a,l)=>a+l.blocks.length,0)} vấn đề</span></a><a href="#elliott" data-g="elliott" class="st"><b>🌊 Elliott</b><span>giáo trình · ${(window.EWL||[]).length} bài</span></a>`;
 /* toc */
 function toc(cur){
  $("#tocL").innerHTML=`<h2>Theo bước</h2>`+G.map(g=>{const d=g.items.filter(i=>done[i]).length;const on=g.id===cur;
   return `<button class="tg${on?" on":""}" type="button" data-g="${g.id}"><span>${esc(g.name)}</span><small>${d}/${g.items.length}</small></button>`+(on?`<ul class="tl">${g.items.map(i=>`<li><a href="#m-${i}" class="${done[i]?"done":""}">${NO[i]}. ${esc(I[i].t)}</a></li>`).join("")}</ul>`:"")}).join("")+
   `<button class="tg${cur==="tra-cuu"?" on":""}" type="button" data-g="tra-cuu"><span>🔎 Tra cứu theo tình huống</span><small>${O.length}</small></button>`+
-  `<button class="tg${cur==="giao-an"?" on":""}" type="button" data-g="giao-an"><span>📘 Giáo án 10 buổi</span><small>${GA.length}</small></button>`+(cur==="giao-an"?`<ul class="tl">${GA.map(l=>`<li><a href="#ga-${l.n}">Buổi ${l.n}. ${esc(l.t)}</a></li>`).join("")}</ul>`:"");
+  `<button class="tg${cur==="giao-an"?" on":""}" type="button" data-g="giao-an"><span>📘 Giáo án 10 buổi</span><small>${GA.length}</small></button>`+(cur==="giao-an"?`<ul class="tl">${GA.map(l=>`<li><a href="#ga-${l.n}">Buổi ${l.n}. ${esc(l.t)}</a></li>`).join("")}</ul>`:"")+
+  `<button class="tg${cur==="elliott"?" on":""}" type="button" data-g="elliott"><span>🌊 Giáo trình sóng Elliott</span><small>${EW.filter(l=>ewd[l.id]).length}/${EW.length}</small></button>`+(cur==="elliott"?ewTocList():"");
  document.querySelectorAll("#map a").forEach(a=>a.classList.toggle("on",a.dataset.g===cur));
- $("#tocCur").textContent=cur==="giao-an"?"Giáo án":cur==="tra-cuu"?"Tra cứu":cur==="tim"?"Kết quả tìm":short(GM[cur].name);
+ $("#tocCur").textContent=cur==="elliott"?"Giáo trình Elliott":cur==="giao-an"?"Giáo án":cur==="tra-cuu"?"Tra cứu":cur==="tim"?"Kết quả tìm":short(GM[cur].name);
 }
 /* card */
 function head(id){const t=I[id];return `<button class="ch" type="button" aria-expanded="false"><span class="no">${NO[id]}</span><span class="t">${esc(t.t)}</span><span class="ar" aria-hidden="true">›</span><span class="s">★ ${esc(t.star)}</span></button>`}
 function body(id){const t=I[id];const i=O.indexOf(id);const pv=O[i-1],nx=O[i+1];
  const dg=t.dg.map(k=>{const d=DG[k];return `<figure class="fig" data-dg="${k}">${d.svg||DRAW(d)}<figcaption>Sơ đồ tự vẽ${d.h?" – "+esc(d.h):""}</figcaption></figure>`}).join("");
  const ph=t.img.length?`<div class="sec"><h3>Hình minh hoạ từ tài liệu (bấm để phóng to)</h3><div class="phs">${t.img.map((n,k)=>{const [w,h]=DIM[n];return `<figure class="ph" data-i="${k}"><img src="img/${n}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(CAP[id][n])}"><figcaption>${esc(CAP[id][n])}</figcaption></figure>`}).join("")}</div></div>`:"";
- return `<p class="star">★ ${esc(t.star)}</p>${dg}
+ return `<p class="star">★ ${esc(t.star)}</p>${id==="elliott"?'<p class="gadl" style="margin:-4px 0 14px"><a class="btn solid" href="#elliott">🌊 Học sâu: Giáo trình sóng Elliott ('+EW.length+' bài)</a></p>':""}${dg}
  ${t.q?`<div class="sec"><h3>Vấn đề hay gặp</h3><p>${esc(t.q)}</p></div>`:""}
  ${t.b?`<div class="sec"><h3>Bản chất</h3><p>${esc(t.b)}</p></div>`:""}
  ${t.x.length?`<div class="sec"><h3>Cách xử lý</h3><ul>${t.x.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
@@ -258,10 +294,15 @@ function showLookup(){view="tra-cuu";$("#vh").innerHTML=`<h2>Tra cứu nhanh the
  $("#list").innerHTML=`<ul class="sit">${O.map(id=>`<li>${esc(I[id].q)}<br><a href="#m-${id}">→ Mục ${NO[id]}: ${esc(I[id].t)}</a></li>`).join("")}</ul>`;toc("tra-cuu")}
 function showSearch(q){const f=fold(q).trim();if(!f){route();return}view="tim";const ws=f.split(/\s+/);
  const r=IDX.filter(([,s])=>ws.every(w=>s.includes(w))).map(([id])=>id);
- $("#vh").innerHTML=`<h2>Kết quả cho “${esc(q)}”</h2><p>${r.length} mục khớp</p>`;
- $("#list").innerHTML=r.length?r.map(card).join(""):`<div class="empty">Không tìm thấy. Thử từ khoá ngắn hơn, ví dụ “nến”, “RSI”, “đáy”.</div>`;toc("tim")}
+ const er=EWIDX.filter(([,s])=>ws.every(w=>s.includes(w))).map(([id])=>EM[id]);
+ $("#vh").innerHTML=`<h2>Kết quả cho “${esc(q)}”</h2><p>${r.length} mục sổ tay${er.length?` · ${er.length} bài giáo trình Elliott`:""}</p>`;
+ $("#list").innerHTML=(er.length?`<div class="ewsr"><h3>🌊 Giáo trình sóng Elliott – ${er.length} bài</h3><ul class="sit">${er.map(l=>`<li><a href="#ew-${l.id}">Bài ${l.id}. ${esc(l.t)}</a><br>${gaTxt(l.star)}</li>`).join("")}</ul></div>`:"")+(r.length?r.map(card).join(""):er.length?"":`<div class="empty">Không tìm thấy. Thử từ khoá ngắn hơn, ví dụ “nến”, “RSI”, “đáy”.</div>`);toc("tim")}
 /* giáo án */
-const gaTxt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const gaTxt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,:;)]|$)/g,"$1<i>$2</i>");
+const EW=window.EWL||[],ET=window.EWT||{parts:[],chs:[]},EM={};EW.forEach((l,i)=>{l.i=i;EM[l.id]=l});
+let ewd={},ewCur=null,ewOpenCh=0;try{ewd=JSON.parse(localStorage.getItem("ptkt-ew-done")||"{}")}catch(e){}
+const ewSave=()=>{try{localStorage.setItem("ptkt-ew-done",JSON.stringify(ewd))}catch(e){}};
+const EWIDX=EW.map(l=>[l.id,fold([l.t,l.st,l.star,l.q,l.b,...(l.k||[]),...(l.x||[]),...(l.m||[]),...(l.tb||[]).flatMap(x=>[x.c,...x.r.flat()])].join(" "))]);
 function showGA(){view="giao-an";curId=null;
  $("#vh").innerHTML=`<h2>📘 Giáo án Phân tích kỹ thuật cơ bản</h2><p>10 buổi học, mỗi buổi giải quyết 4–7 vấn đề người học hay vấp. Mỗi vấn đề đi đủ 4 bước: <b>nêu vấn đề → bản chất → cách giải quyết → bài học</b>, kèm hình minh hoạ lớn.</p><p class="gadl"><a class="btn solid" href="Giao-an-PTKT.pdf" target="_blank" rel="noopener">📥 Tải giáo án PDF (132 trang)</a></p>`;
  $("#list").innerHTML=GA.map(l=>`<a class="gal" href="#ga-${l.n}"><span class="gan">${String(l.n).padStart(2,"0")}</span><span><b>${gaTxt(l.t)}</b><small>${gaTxt(l.tl)}</small><em>${l.blocks.map(b=>gaTxt(b.q)).join(" · ")}</em></span></a>`).join("");toc("giao-an")}
@@ -287,7 +328,43 @@ function showLesson(n){const l=GA.find(x=>x.n===n);view="giao-an";curId=null;con
  <h4>Câu hỏi kiểm tra</h4><ol>${l.q.map(([q,a])=>`<li>${gaTxt(q)}<details><summary>Xem đáp án</summary>${gaTxt(a)}</details></li>`).join("")}</ol></div>
  <div class="foot"><span></span><span class="nv">${i>0?`<a class="btn" href="#ga-${GA[i-1].n}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">‹ Buổi ${GA[i-1].n}</a>`:`<a class="btn" href="#giao-an" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">‹ Danh sách</a>`}${i<GA.length-1?`<a class="btn solid" href="#ga-${GA[i+1].n}" style="display:inline-flex;align-items:center;text-decoration:none">Buổi ${GA[i+1].n} ›</a>`:""}</span></div>`;
  toc("giao-an")}
-function route(){const h=decodeURIComponent(location.hash.slice(1));
+/* ===== Giáo trình sóng Elliott ===== */
+function showEW(){view="elliott";curId=null;ewCur=null;const nd=EW.filter(l=>ewd[l.id]).length;const nx=EW.find(l=>!ewd[l.id])||EW[0];
+ const nDgE=EW.reduce((a,l)=>a+l.dg.length,0),nImE=EW.reduce((a,l)=>a+l.img.length,0);
+ $("#vh").innerHTML=`<div class="ewhero"><h2>🌊 Giáo trình sóng Elliott</h2><p>Từ nền tảng tới giao dịch: chu kỳ 5–3, ba quy tắc, sóng đẩy, sóng chéo, zigzag – flat – tam giác – W-X-Y, đọc sóng theo vị trí, công cụ xác nhận, các bẫy và 12 bài đánh có điểm vào, dừng lỗ, chốt lời. Mỗi bài: <b>★ ý chính → vấn đề hay gặp → bản chất → nội dung chính → cách áp dụng → sai lầm → câu hỏi kiểm tra</b>, kèm sơ đồ tự vẽ và hình từ tài liệu.</p>
+ <ul class="stats">${[[ET.parts.length,"phần"],[ET.chs.length,"chương"],[EW.length,"bài"],[nDgE,"sơ đồ tự vẽ"],[new Set(EW.flatMap(l=>l.img.map(m=>m[0]))).size,"hình từ tài liệu"]].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join("")}</ul>
+ <div class="prog" title="Đã học ${nd}/${EW.length}"><i style="width:${100*nd/EW.length}%"></i></div>
+ <div class="ewact"><a class="btn solid" href="#ew-${nx.id}">${nd?"Học tiếp: Bài "+nx.id:"Bắt đầu: Bài 1.1"} ›</a><a class="btn" href="#ewc-1">Xem mục lục ↓</a></div></div>
+ <figure class="fig ewfig" data-dg="e12a">${DG.e12a.svg}<figcaption>Sơ đồ tự vẽ – ${esc(DG.e12a.h)}</figcaption></figure>`;
+ $("#list").innerHTML=`<h2 style="font-size:24px;margin:4px 0 12px">📖 Mục lục giáo trình</h2>`+ET.parts.map(p=>`<section class="ewpart"><div class="ewph"><span>PHẦN<b>${p.n}</b></span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div>`+
+  ET.chs.filter(c=>c.p===p.n).map(c=>{const ls=EW.filter(l=>l.ch===c.n);const d=ls.filter(l=>ewd[l.id]).length;
+   return `<div class="ewc" id="ewc-${c.n}"><h4><small>CHƯƠNG ${c.n}</small>${esc(c.t)}</h4><p>${esc(c.d)} · ${ls.length} bài${d?` · đã học ${d}`:""}</p><ol class="ewls">${ls.map(l=>`<li><a href="#ew-${l.id}" class="${ewd[l.id]?"done":""}"><b>${l.id}</b><span><strong>${esc(l.t)}</strong><small>${esc(l.st)}</small></span><i>${l.dg.length} sơ đồ · ${l.img.length} hình</i></a></li>`).join("")}</ol></div>`}).join("")+`</section>`).join("")+
+  `<p class="src">Nguồn: “Sóng Elliott – Lý thuyết, Nhận diện, Ứng dụng giao dịch” (bản biên tập), bộ bài giảng Bài 1–6 của Double D, sách “Five Waves to Financial Freedom” – Ramki N. Ramakrishnan. Nội dung chỉ để học tập, không phải khuyến nghị đầu tư.</p>`;
+ ewOpenCh=ewOpenCh||1;toc("elliott")}
+function ewTocList(){return `<a class="tg ewt2" href="#elliott" style="text-decoration:none;color:var(--g);font-weight:800">📖 Mục lục giáo trình</a>`+ET.parts.map(p=>`<div class="tocp">Phần ${p.n} · ${esc(p.t)}</div>`+ET.chs.filter(c=>c.p===p.n).map(c=>{const ls=EW.filter(l=>l.ch===c.n);const on=c.n===ewOpenCh;
+  return `<button class="tg ewt2" type="button" data-ewc="${c.n}"><span>${c.n}. ${esc(c.t)}</span><small>${ls.filter(l=>ewd[l.id]).length}/${ls.length}</small></button>`+(on?`<ul class="tl">${ls.map(l=>`<li><a href="#ew-${l.id}" class="${ewd[l.id]?"done":""}"${l.id===ewCur?' style="font-weight:800;background:var(--g2)"':""}>${l.id}. ${esc(l.t)}</a></li>`).join("")}</ul>`:"")}).join("")).join("")}
+function ewFig(k){const d=DG[k];return d?`<figure class="fig gafig" data-dg="${k}">${d.svg}<figcaption>Sơ đồ tự vẽ – ${esc(d.h)}</figcaption></figure>`:""}
+function showEWL(id){const l=EM[id];view="elliott";curId=null;ewCur=id;ewOpenCh=l.ch;const c=ET.chs.find(x=>x.n===l.ch);const i=l.i,pv=EW[i-1],nx=EW[i+1];const DIMS=ET.dims||{};
+ $("#vh").innerHTML=`<p class="ewbc"><a href="#elliott">🌊 Giáo trình Elliott</a> › Phần ${c.p} › <a href="#ewc-${c.n}">Chương ${c.n}. ${esc(c.t)}</a></p><span class="ewno">BÀI ${l.id}</span><h2>${esc(l.t)}</h2><p>${esc(l.st)}</p>`;
+ const tb=(l.tb||[]).map(x=>`<div class="ewtw"><table class="ewt"><caption>${esc(x.c)}</caption><thead><tr>${x.h.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${x.r.map(r=>`<tr>${r.map(v=>`<td>${gaTxt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
+ $("#list").innerHTML=`<p class="star">★ ${gaTxt(l.star)}</p>
+ <div class="gst g1"><div class="gsl"><span>?</span>Vấn đề hay gặp</div><p>${gaTxt(l.q)}</p></div>
+ <div class="gst g2"><div class="gsl"><span>i</span>Bản chất</div><p style="font-weight:400">${gaTxt(l.b)}</p></div>
+ ${ewFig(l.dg[0])}
+ ${l.k&&l.k.length?`<div class="ewk"><h3>Nội dung chính</h3><ul>${l.k.map(x=>`<li>${gaTxt(x)}</li>`).join("")}</ul></div>`:""}
+ ${tb}
+ ${l.dg.slice(1).map(ewFig).join("")}
+ ${l.x&&l.x.length?`<div class="gst g3"><div class="gsl"><span>✓</span>Cách áp dụng</div><ul>${l.x.map(x=>`<li>${gaTxt(x)}</li>`).join("")}</ul></div>`:""}
+ ${l.m&&l.m.length?`<div class="sec bad ewk"><h3>Sai lầm hay gặp</h3><ul>${l.m.map(x=>`<li>${gaTxt(x)}</li>`).join("")}</ul></div>`:""}
+ ${l.img.length?`<div class="sec"><h3>Hình minh hoạ từ tài liệu (bấm để phóng to)</h3><div class="phs">${l.img.map(([n,cap])=>{const d=DIMS[n]||[800,450];return `<figure class="ph" data-src="img/ew-${n}.webp" data-cap="${esc(cap)}"><img src="img/ew-${n}.webp" width="${d[0]}" height="${d[1]}" loading="lazy" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`}).join("")}</div></div>`:""}
+ ${l.qz&&l.qz.length?`<div class="gacc"><h3>Câu hỏi kiểm tra</h3><ol>${l.qz.map(([q,a])=>`<li>${gaTxt(q)}<details><summary>Xem đáp án</summary>${gaTxt(a)}</details></li>`).join("")}</ol></div>`:""}
+ ${l.rel&&l.rel.length?`<div class="sec"><h3>Đọc tiếp</h3><div class="chips">${l.rel.filter(r=>EM[r]).map(r=>`<a href="#ew-${r}">${r}. ${esc(EM[r].t)}</a>`).join("")}</div></div>`:""}
+ <div class="foot"><label><input type="checkbox" data-ewdone="${l.id}" ${ewd[l.id]?"checked":""}> Đã học bài này</label><span class="nv">${pv?`<a class="btn" href="#ew-${pv.id}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">‹ Bài ${pv.id}</a>`:`<a class="btn" href="#elliott" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">‹ Mục lục</a>`}${nx?`<a class="btn solid" href="#ew-${nx.id}" style="display:inline-flex;align-items:center;text-decoration:none">Bài ${nx.id} ›</a>`:`<a class="btn solid" href="#elliott" style="display:inline-flex;align-items:center;text-decoration:none">Mục lục ›</a>`}</span></div>`;
+ toc("elliott");setTimeout(flUpd,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));ewCur=null;
+ if(h==="elliott"){showEW();$("#top2").scrollIntoView();return}
+ if(/^ewc-\d+$/.test(h)){showEW();const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));return}
+ if(/^ew-\d+\.\d+$/.test(h)&&EM[h.slice(3)]){showEWL(h.slice(3));$("#top2").scrollIntoView();return}
  if(h==="tra-cuu")return showLookup();
  if(h==="giao-an"){showGA();$("#top2").scrollIntoView();return}
  if(/^ga-\d+$/.test(h)&&GA.find(l=>l.n===+h.slice(3))){showLesson(+h.slice(3));$("#top2").scrollIntoView();return}
@@ -299,9 +376,9 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest(".ch");if(b){co
  const gi=e.target.closest(".ph[data-src]");if(gi){lbOne(gi.dataset.src,gi.dataset.cap);return}
  const f=e.target.closest(".ph");if(f){const c=f.closest(".card");lbOpen(c.dataset.id,+f.dataset.i);return}
  const g=e.target.closest(".fig[data-dg]");if(g)lbSvg(g)});
-$("#list").addEventListener("change",e=>{const id=e.target.dataset.done;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];save();
+$("#list").addEventListener("change",e=>{const ei=e.target.dataset.ewdone;if(ei){if(e.target.checked)ewd[ei]=1;else delete ewd[ei];ewSave();toc("elliott");return}const id=e.target.dataset.done;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];save();
  e.target.closest(".card").classList.toggle("done",!!done[id]);if(view!=="tim"&&view!=="tra-cuu")toc(view);const g=GM[view];if(g){const d=g.items.filter(i=>done[i]).length;const p=$("#vh .prog i");if(p)p.style.width=100*d/g.items.length+"%"}});
-$("#tocL").addEventListener("click",e=>{const b=e.target.closest(".tg");if(b){location.hash=b.dataset.g==="tra-cuu"?"tra-cuu":b.dataset.g==="giao-an"?"giao-an":"g-"+b.dataset.g;if(b.dataset.g===view&&GM[view])showGroup(view)}if(e.target.closest("a"))closeToc()});
+$("#tocL").addEventListener("click",e=>{const b=e.target.closest(".tg");if(b&&b.dataset.ewc){ewOpenCh=+b.dataset.ewc;toc("elliott");return}if(b){location.hash=b.dataset.g==="tra-cuu"?"tra-cuu":b.dataset.g==="giao-an"?"giao-an":b.dataset.g==="elliott"?"elliott":"g-"+b.dataset.g;if(b.dataset.g===view&&GM[view])showGroup(view)}if(e.target.closest("a"))closeToc()});
 let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);$("#qx").hidden=!e.target.value;qt=setTimeout(()=>e.target.value.trim()?showSearch(e.target.value):(history.replaceState(null,"",location.pathname+location.search),view="",route()),180)});
 $("#qx").addEventListener("click",()=>{$("#q").value="";$("#qx").hidden=true;view="";route();$("#q").focus()});
 $("#allB").addEventListener("click",e=>{const cs=[...document.querySelectorAll("#list .card")];const on=!cs.every(c=>c.classList.contains("open"));cs.forEach(c=>openCard(c,on));e.target.textContent=on?"Thu gọn tất cả":"Mở tất cả"});
@@ -331,18 +408,19 @@ $("#tearB").addEventListener("click",()=>{ci=(ci+1+Math.floor(Math.random()*(wit
 $("#readB").addEventListener("click",e=>{location.hash="m-"+e.currentTarget.dataset.id});
 /* floating */
 function flUpd(){const y=scrollY||document.documentElement.scrollTop;$("#toTop").classList.toggle("on",y>600);
+ if(ewCur){const i=EM[ewCur].i;$("#rFloat").classList.toggle("on",y>300);$("#fPrev").disabled=i<=0;$("#fNext").disabled=i>=EW.length-1;return}
  const el=curId&&document.getElementById("m-"+curId);const vis=el&&el.classList.contains("open")&&el.getBoundingClientRect().bottom>80&&el.getBoundingClientRect().top<innerHeight;
  $("#rFloat").classList.toggle("on",!!vis);if(vis){const i=O.indexOf(curId);$("#fPrev").disabled=i<=0;$("#fNext").disabled=i>=O.length-1}}
 addEventListener("scroll",flUpd,{passive:true});addEventListener("resize",flUpd);
 $("#toTop button").addEventListener("click",()=>{try{scrollTo({top:0,behavior:"smooth"})}catch(e){scrollTo(0,0)}});
-$("#fPrev").addEventListener("click",()=>{const i=O.indexOf(curId);if(i>0)location.hash="m-"+O[i-1]});
-$("#fNext").addEventListener("click",()=>{const i=O.indexOf(curId);if(i<O.length-1)location.hash="m-"+O[i+1]});
+$("#fPrev").addEventListener("click",()=>{if(ewCur){const k=EM[ewCur].i;if(k>0)location.hash="ew-"+EW[k-1].id;return}const i=O.indexOf(curId);if(i>0)location.hash="m-"+O[i-1]});
+$("#fNext").addEventListener("click",()=>{if(ewCur){const k=EM[ewCur].i;if(k<EW.length-1)location.hash="ew-"+EW[k+1].id;return}const i=O.indexOf(curId);if(i<O.length-1)location.hash="m-"+O[i+1]});
 $("#fToc").addEventListener("click",()=>{if(getComputedStyle($("#tocBtn")).display!=="none"){$("#toc").classList.add("open");$("#shade").classList.add("open")}else $("#toc").scrollIntoView({block:"start",behavior:"smooth"})});
 /* offline */
 (function(){const b=$("#offbtn"),m=$("#offmsg"),box=$("#offbox");
  if(!("serviceWorker" in navigator)||!window.caches||(location.protocol!=="https:"&&location.hostname!=="localhost"))return;
  navigator.serviceWorker.register("sw.js").then(()=>{box.hidden=false;chk()}).catch(()=>{});
- const L=[...new Set(O.flatMap(id=>I[id].img))].map(n=>"img/"+n+".webp");const PG=["./","index.html","draw.js","data.js","ga.js"];
+ const L=[...new Set(O.flatMap(id=>I[id].img))].map(n=>"img/"+n+".webp").concat([...new Set(EW.flatMap(l=>l.img.map(m=>m[0])))].map(n=>"img/ew-"+n+".webp"));const PG=["./","index.html","draw.js","data.js","ga.js","ewdraw.js","ewdg.js","ew.js"];
  function chk(){caches.open("ptkt-img").then(c=>c.keys()).then(k=>{const have=new Set(k.map(r=>new URL(r.url).pathname.split("/").pop()));const n=L.filter(u=>have.has(u.slice(4))).length;
   if(n>=L.length){b.textContent="✅ Đã lưu offline";m.textContent=L.length+" hình – mất mạng vẫn xem được"}else if(n>0)m.textContent="Đã lưu "+n+"/"+L.length+" hình"}).catch(()=>{})}
  b.addEventListener("click",async()=>{b.disabled=true;let ok=0,bad=0;
