@@ -394,6 +394,53 @@ D.e132a={h:"Mỗi điểm mua có một mốc phủ định theo quy tắc cứn
 D.e133a={h:"Cùng một đường giá – ba cách đếm đều hợp lệ nhưng dự báo trái ngược; Elliott chỉ là khung xác suất",sp:{
  s:[{p:P.map(p=>[p[0]*.3,p[1]]),cs:["g"],lab:["","1","2","3","4","5"],fs:12},{p:P.map(p=>[p[0]*.3+35,p[1]]),cs:["g"],lab:["","(1)","(2)","i","ii","iii"],fs:12},{p:P.map(p=>[p[0]*.3+70,p[1]]),cs:["g"],lab:["","a","b","c?","x","y"],fs:12}],
  ln:[SEP(31),SEP(66)],tx:[T(12,100,"A: 12345 đã xong → sắp chỉnh","n",11),T(47,100,"B: mới sóng iii của 3","n",11),T(82,100,"C: nhịp hồi w-x-y","n",11)],yr:[5,104]}};}
+/* ===== CHƯƠNG 14 – sơ đồ tự vẽ minh họa ý của sách Five Waves ===== */
+D.e141a={h:"“Sóng 3” ngắn hơn sóng 1 → rất có thể đó chỉ là sóng i của một sóng 3 mở rộng; giá vượt đỉnh i là chỗ mua, không phải để nghi ngờ",sp:{
+ s:[{p:[[0,10],[16,40],[24,28],[32,40],[36,35]],cs:["g","p","g","p"],lab:["0","1","2","“3”?","“4”?"],fs:12.5},
+  {p:[[36,35],[44,50],[50,44],[72,92]],c:"g",dash:1,lab:[null,"iii…",null,"sóng 3 mở rộng"],fs:12.5}],
+ hl:[[40,"đỉnh 1 ≈ đỉnh “3”","o",1,16,84,"r"],[10,"SL: dưới gốc sóng 1","r",1,0,84,"r"]],
+ mk:[[40,42.5,"buy","g","vượt đỉnh i → mua",4,0,0,"start"]],tx:[T(24,62,"đọc lại: “3” = i, “4” = ii","p",11.5)],xr:[0,84]}};
+D.e141b={h:"Sóng 4 chồng vào vùng sóng 1 → nhịp 1-2-3 thực chất là a-b-c của một điều chỉnh: “chạy tìm chỗ ẩn nấp”",sp:{
+ s:[{p:[[0,80],[14,30],[24,50],[34,40],[46,64],[56,50]],cs:["r","g","r","g","r"],lab:["","(A)","1→a","2→b","3→c","4"],fs:12.5},
+  {p:[[56,50],[64,58],[76,22]],c:"r",dash:1,lab:[null,null,"(C) tiếp diễn"],fs:12.5}],
+ zone:[[30,50,"","g",14,84]],tx:[T(74,34,"vùng giá sóng 1","g",11.5)],mk:[[34,40,"buy","g","đã mua ở “2”"],[56,50,"x","r","chồng sóng 1",-8,0,-4,"end"],[62,56,"sell","r","thoát",6,0,0,"start"]],xr:[0,84]}};
+{const P=[[0,70],[14,40],[20,48],[28,30],[32,36],[40,20]];
+D.e142a={h:"Điểm phản xạ: đỉnh sóng iv trong nhịp cuối của điều chỉnh. Vượt qua nó → đếm 5 sóng nhỏ đi lên → mua ở nhịp hồi, SL dưới đáy",sp:{
+ s:[{p:P,cs:["r","r","r","r","r"],lab:["","i","ii","iii","iv","v = đáy C"],fs:12},
+  {p:[[40,20],[46,32],[49,27],[56,44],[59,40],[64,52],[72,38]],cs:["g","p","g","p","g","r"],lab:["","1","2","3","4","5",""],fs:12},
+  {p:[[72,38],[94,82]],c:"g",dash:1,lab:[null,"sóng 3 lớn"],fs:12.5}],
+ hl:[[36,"điểm phản xạ = đỉnh iv","b",1,32,96,"r"],[20,"SL","r",1,40,96,"r"]],
+ mk:[[72,38,"buy","g","mua ở 50–61,8%"]],
+ fib:[[[40,20],[64,52],[.5,.618],"o",86]],xr:[0,98]}};}
+D.e143a={h:"Phát hiện mở rộng sớm: kênh nối đáy sóng nhỏ 2 – 4, song song qua đỉnh 3; sóng nhỏ 5 vượt biên trên → cả sóng đang mở rộng",sp:{
+ s:[{p:[[0,10],[12,34],[18,28],[34,60],[40,52],[48,70],[54,64],[66,90]],cs:["g","p","g","p","g","g","g"],lab:["0","1","2","3","4","","",""],fs:13,sub:"5353511"}],
+ ln:[[18,28,72,64,"b",1,"2 – 4"],[34,60,72,73.75,"b",1,"song song qua 3"]],
+ mk:[[57,71,"o","o","sóng nhỏ 5 vượt biên trên",8,0,26,"start"]],tx:[T(72,94,"→ sóng mở rộng: dời mục tiêu 1,618–2,618","g",11.5)],xr:[0,92]}};
+D.e144a={h:"Sóng 5 thất bại: không vượt đỉnh sóng 3, động lượng yếu dần – nhịp ngược chiều sau đó mạnh và lớn hơn sóng 2, sóng 4",sp:{
+ s:[{p:[[0,10],[10,30],[15,26],[34,70],[44,52],[54,66],[76,22]],sub:"535355",lab:["0","1","2","3","4","5","A"],cs:["g","p","g","p","g","r"]}],
+ hl:[[70,"đỉnh sóng 3","o",1,34,90,"r"],[52,"đáy sóng 4: thủng → thoát hết","r",1,44,90,"r"]],
+ zone:[[70,86,"đích kỳ vọng “sóng 5 mở rộng”","g",50,70]],mk:[[60,52,"sell","r","thoát",4,0,0,"start"]],tx:[T(14,8,"sóng 2 rất ngắn","p",11),[78,62,"← sóng 5 thất bại","r",11.5,"start"]],xr:[0,100]}};
+D.e145a={h:"Điều chỉnh bất thường sau sóng 5: B vượt đỉnh (bẫy mua) rồi C giảm nhanh – thường 1,618 × A, có khi 2,618 × A",sp:{
+ s:[{p:[[0,20],[20,70],[36,50],[50,78],[80,8]],sub:"5335",lab:["","5","A","","C"],cs:["g","r","p","r"]}],
+ fx:[[[20,70],[36,50],[50,78],[1,1.618,2.618],"r",92,["C=A","1,618","2,618"]]],
+ hl:[[70,"đỉnh sóng 5","o",1,20,92,"r"]],mk:[[50,78,"x","r","B vượt đỉnh – đừng mua",-8,0,-4,"end"]],tx:[[66,76,"bán khi giá về dưới đỉnh 5","r",11,"start"]],xr:[0,104],yr:[0,90]}};
+D.e146a={h:"Phân kênh theo từng sóng: sau sóng 2 dự báo đích sóng 3, sau sóng 3 dự báo vùng dừng của sóng 4",sp:{
+ s:[{p:[[0,10],[12,34],[18,24],[34,60]],cs:["g","p","g"],lab:["0","1","2","3"],fs:13},
+  {p:[[48,10],[60,34],[66,24],[82,66],[88,46]],cs:["g","p","g","p"],lab:["0","1","2","3","4"],fs:13}],
+ ln:[[0,10,40,33.3,"b",1],[12,34,40,50.3,"b",0,"đích sóng 3"],SEP(44),[60,34,100,79.75,"o",1],[66,24,100,46.7,"o",0,"hỗ trợ sóng 4"]],
+ tx:[T(20,100,"Bước 1: sau sóng 2","n",11.5),T(72,100,"Bước 2: sau sóng 3","n",11.5)],xr:[0,108],yr:[0,104]}};
+D.e146b={h:"Bước 3: nối đáy 2 – đáy 4, song song qua đỉnh 3; sóng 5 thường song song với sóng 3. Vọt qua biên trên rồi quay lại → bán, SL trên biên",sp:{
+ s:[{p:[[0,10],[10,30],[16,22],[34,64],[42,50],[56,80],[60,86],[66,74],[78,50]],sub:"53535313",lab:["0","1","2","3","4","","","",""],cs:["g","p","g","p","g","o","r","r"]}],
+ ln:[[16,22,84,63.4,"b",1,"đường 2 – 4"],[34,64,84,94.4,"b",1,"song song qua 3"],[42,50,62,80,"g",1]],
+ mk:[[66,74,"sell","r",""]],hl:[[92,"SL trên đỉnh vọt","r",1,60,84,"r"]],tx:[[56,90,"5 vọt biên","o",11.5,"end"],[84,78,"về lại trong kênh → bán","r",11,"start"],[44,80,"xanh lá: // sóng 3","g",11,"end"]],xr:[0,112],yr:[0,100]}};
+D.e147a={h:"Ba sóng đẩy – ba tính cách: sóng 1 khó nhận ra, sóng 3 dốc và volume lớn, sóng 5 chậm lại với volume suy yếu",sp:{
+ s:[{p:[[0,10],[14,30],[22,20],[44,72],[54,58],[78,80]],sub:"53535",lab:["0","1","2","3","4","5"],cs:["g","p","g","p","o"]}],
+ tx:[[2,40,"1: bật như dây chun","g",11,"start"],[30,66,"3: dốc, gap, RSI quá mua","g",11,"end"],[66,90,"5: chậm, phân kỳ, đám đông hưng phấn","o",11]],
+ vol:[[0,14,.45],[14,22,.3],[22,44,1,"g"],[44,54,.4],[54,66,.6,"o"],[66,78,.35,"o"]],vtx:[[66,.62,"giá lên mà volume giảm","o"]],xr:[0,84],yr:[0,96]}};
+D.e148a={h:"Khoảnh khắc kỳ diệu: sau sóng 5 mở rộng, sóng A rơi nhanh về vùng sóng (2) của đoạn mở rộng",sp:{
+ s:[{p:[[0,10],[10,26],[15,21],[28,46],[34,38],[40,48],[44,44],[54,64],[58,58],[64,70],[74,46]],sub:"5353535355",lab:["0","1","2","3","4","(1)","(2)","(3)","(4)","(5)","A"],cs:["g","p","g","p","g","p","g","p","g","r"],fs:12.5}],
+ zone:[[42,46,"","r",44,84]],tx:[[86,44,"vùng (2) = đích sóng A","r",11,"start"]],mk:[[66,60,"sell","r","bán khi có 5 sóng nhỏ đi xuống",4,0,0,"start"]],
+ vz:[[34,64,"sóng 5 mở rộng","o"]],xr:[0,112]}};
 window.DG=window.DG||{};
 Object.keys(D).forEach(k=>{const d=D[k];window.DG[k]={h:d.h,_s:null,get svg(){return this._s||(this._s=EWDRAW(Object.assign({h:d.h},d.sp)))}}});
 window.EWD=D;

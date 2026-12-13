@@ -22,7 +22,7 @@ Mỗi mục có: ★ ý chính, vấn đề hay gặp, bản chất, cách xử 
 Mục **📘 Giáo án** ở cuối sổ tay: 10 buổi học, 53 vấn đề. Mỗi vấn đề có 4 phần: nêu vấn đề → bản chất → cách giải quyết → bài học, kèm hình minh hoạ lớn. Bản in: [`Giao-an-PTKT.pdf`](Giao-an-PTKT.pdf) (137 trang).
 
 ## 🌊 Giáo trình sóng Elliott
-Mục **🌊 Elliott** (chip cuối dải bước, hoặc mở `#elliott`) là một giáo trình riêng có **mục lục riêng**: 4 phần · 13 chương · 60 bài, 80 sơ đồ sóng tự vẽ (vẽ khi mở trang bằng `ewdraw.js`) và 281 hình từ tài liệu.
+Mục **🌊 Elliott** (chip cuối dải bước, hoặc mở `#elliott`) là một giáo trình riêng có **mục lục riêng**: 5 phần · 14 chương · 68 bài, 90 sơ đồ sóng tự vẽ (vẽ khi mở trang bằng `ewdraw.js`) và 281 hình từ tài liệu.
 
 | Phần | Chương |
 |---|---|
@@ -30,12 +30,13 @@ Mục **🌊 Elliott** (chip cuối dải bước, hoặc mở `#elliott`) là m
 | II. Sóng điều chỉnh | 4. Zigzag, flat, tam giác · 5. W-X-Y, W-X-Y-X-Z · 6. Sóng 2, 4, A, B, C theo vị trí |
 | III. Đọc cấu trúc & xác nhận | 7. Sau một cấu trúc là gì · 8. Fibonacci, thời gian, khối lượng, RSI/MACD, MA, Dow · 9. Bẫy |
 | IV. Ứng dụng giao dịch | 10. Chọn setup · 11. 12 bài đánh xếp hạng S/A/B/C · 12. Nén–nổ, MA + RS, mẫu hình, nến & Wyckoff, ChoCH/BOS · 13. Quy trình & rủi ro |
+| V. Đọc thêm | 14. Bài học từ “Five Waves to Financial Freedom” (Ramki N. Ramakrishnan): điểm phản xạ, phát hiện sóng mở rộng sớm, sóng 5 thất bại, điều chỉnh bất thường, phân kênh theo từng sóng, tính cách sóng, khoảnh khắc kỳ diệu – ý chính được viết lại, sơ đồ tự vẽ |
 
-Mỗi bài: ★ ý chính → vấn đề hay gặp → bản chất → nội dung chính & bảng → cách áp dụng → sai lầm → hình → câu hỏi kiểm tra (có đáp án) → đọc tiếp. Đánh dấu “Đã học” được lưu trên máy; ô tìm kiếm tìm cả trong giáo trình. Bản in: [`Giao-trinh-Elliott.pdf`](Giao-trinh-Elliott.pdf) (194 trang, mục lục có số trang).
+Mỗi bài: ★ ý chính → vấn đề hay gặp → bản chất → nội dung chính & bảng → cách áp dụng → sai lầm → hình → câu hỏi kiểm tra (có đáp án) → đọc tiếp. Đánh dấu “Đã học” được lưu trên máy; ô tìm kiếm tìm cả trong giáo trình. Bản in: [`Giao-trinh-Elliott.pdf`](Giao-trinh-Elliott.pdf) (215 trang, mục lục có số trang).
 
 Nguồn: “Sóng Elliott – Lý thuyết, Nhận diện, Ứng dụng giao dịch” (bản biên tập), bộ bài giảng Bài 1–6 của Double D, sách “Five Waves to Financial Freedom” – Ramki N. Ramakrishnan.
 
-File: `ew.js` (nội dung 60 bài), `ewdg.js` (thư viện sơ đồ), `ewdraw.js` (bộ vẽ sóng Elliott), `img/ew-*.webp` (hình).
+File: `ew.js` (nội dung 68 bài), `ewdg.js` (thư viện sơ đồ), `ewdraw.js` (bộ vẽ sóng Elliott), `img/ew-*.webp` (hình).
 
 ## Cách dùng
 Xem online (sau khi bật GitHub Pages): https://tungnt36-maker.github.io/So-tay-PTKT/ — hoặc mở `index.html` bằng trình duyệt (giữ `img/` và các file `.js` cạnh nó).
