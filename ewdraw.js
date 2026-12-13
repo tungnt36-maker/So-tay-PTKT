@@ -119,7 +119,7 @@ function draw(sp){
     else if(k==="buy")s+=`<path d="M${f1(px)},${f1(py+21)} l-7,12 h14 z" fill="${c}"/>`;
     else if(k==="sell")s+=`<path d="M${f1(px)},${f1(py-21)} l-7,-12 h14 z" fill="${c}"/>`;
     else if(k==="dot")s+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="4.5" fill="${c}"/>`;
-    else s+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="${m[5]||10}" fill="none" stroke="${c}" stroke-width="2"/>`;
+    else s+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="${m[5]>0?m[5]:10}" fill="none" stroke="${c}" stroke-width="2"/>`;
     if(t){const dn=k==="buy";s+=txt(px+(m[6]||0),py+(dn?47:k==="sell"?-38:(m[7]||-14)),t,c,{fs:11.5,a:m[8]||"middle"})}});
   // chữ
   (sp.tx||[]).forEach(t=>{s+=txt(X(t[0]),Y(t[1]),t[2],col(t[3]||"k"),{fs:t[4]||11.5,a:t[5]||"middle",fw:t[7]||700,it:t[8]})});

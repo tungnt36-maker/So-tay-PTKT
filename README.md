@@ -34,6 +34,8 @@ Mục **🌊 Elliott** (chip cuối dải bước, hoặc mở `#elliott`) là m
 
 Mỗi bài: ★ ý chính → vấn đề hay gặp → bản chất → nội dung chính & bảng → cách áp dụng → sai lầm → hình → câu hỏi kiểm tra (có đáp án) → đọc tiếp. Đánh dấu “Đã học” được lưu trên máy; ô tìm kiếm tìm cả trong giáo trình. Bản in: [`Giao-trinh-Elliott.pdf`](Giao-trinh-Elliott.pdf) (215 trang, mục lục có số trang).
 
+**📘 Giáo án sóng Elliott** (mở `#gae`, hoặc nút trong mục lục giáo trình): 12 buổi × 90 phút, 63 vấn đề. Mỗi buổi có trọng tâm, mục tiêu, tình huống mở đầu, tiến trình lên lớp cho giảng viên; mỗi vấn đề đi 4 bước nêu vấn đề → bản chất (kèm “hiểu nôm na”) → cách giải quyết → bài học, có sơ đồ, hình và dẫn về bài tương ứng của giáo trình; cuối buổi có góc chuyên gia, ví dụ phân tích, lỗi → cách sửa, bài thực hành, câu hỏi kiểm tra. Bản in: [`Giao-an-Elliott.pdf`](Giao-an-Elliott.pdf) (127 trang). Nội dung: `gae.js`.
+
 Nguồn: “Sóng Elliott – Lý thuyết, Nhận diện, Ứng dụng giao dịch” (bản biên tập), bộ bài giảng Bài 1–6 của Double D, sách “Five Waves to Financial Freedom” – Ramki N. Ramakrishnan.
 
 File: `ew.js` (nội dung 68 bài), `ewdg.js` (thư viện sơ đồ), `ewdraw.js` (bộ vẽ sóng Elliott), `img/ew-*.webp` (hình).
